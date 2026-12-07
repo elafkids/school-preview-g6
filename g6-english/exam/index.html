@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>المدرسة - سادسة ابتدائي إنجليزي - إيلاف كيدز (مسودة)</title>
+<meta name="theme-color" content="#7048e8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:#f1ecff;color:#2b2540;font-size:18px;line-height:1.6}
+.top{background:#7048e8;color:#fff;padding:14px 16px;text-align:center}
+.top h1{margin:0;font-size:22px;font-weight:800}
+.top p{margin:2px 0 0;font-size:15px;opacity:.95}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.draft{background:#fff;border:2px dashed #7048e8;color:#5a35c8;border-radius:12px;padding:8px 12px;text-align:center;font-weight:700;margin-bottom:12px;font-size:15px}
+.card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.big{display:block;width:100%;border:0;border-radius:18px;background:#7048e8;color:#fff;font-family:inherit;font-size:22px;font-weight:800;padding:16px;margin:10px 0;cursor:pointer;text-align:center;text-decoration:none}
+.big.alt{background:#2bb673}
+.big.off{background:#bbb}
+.bar{height:12px;background:#ddd4ff;border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:12px;background:#7048e8;width:0}
+.meta{display:flex;justify-content:space-between;font-weight:700;color:#5a35c8}
+.qt{font-size:24px;font-weight:800;margin:10px 0}
+.opt{display:block;width:100%;border:3px solid #d4c8ff;background:#fff;border-radius:14px;font-family:inherit;font-size:22px;font-weight:800;padding:14px;margin:10px 0;cursor:pointer;color:#2b2540;text-align:right}
+.opt.sel{background:#e6dcff;border-color:#7048e8}
+.opt.good{background:#d3f5e3;border-color:#2bb673}
+.opt.bad{background:#ffd9d9;border-color:#e03131}
+.nav{display:flex;margin-top:8px}
+.nav button{flex:1;margin:0 4px}
+.score{font-size:46px;font-weight:800;text-align:center;color:#7048e8}
+.rv{border-bottom:1px solid #eee;padding:8px 0;font-size:17px}
+.rv b{color:#e03131}
+.hide{display:none}
+.foot{text-align:center;color:#8a7fb0;font-size:14px;padding:16px}
+.wb{background:#faf7ff;border:2px solid #ddd4ff;border-radius:16px;padding:12px;margin:12px 0}.wh{display:inline-block;background:#7048e8;color:#fff;border-radius:10px;padding:2px 12px;font-weight:800;font-size:16px;margin-bottom:8px}.wp{background:#fff;border-radius:12px;padding:10px;font-size:20px;line-height:2;margin:6px 0}.wt{margin:6px 0;font-size:16px;color:#5a35c8}.wq{font-weight:800;margin:10px 0 4px}.wa{width:100%;font-family:inherit;font-size:19px;border:2px solid #cfc3ff;border-radius:12px;padding:10px;line-height:1.8}.wmine{background:#fff;border-radius:10px;padding:8px;margin:4px 0;white-space:pre-wrap}.wmodel{background:#e8fbf1;border-radius:10px;padding:8px;margin:4px 0;font-weight:700;color:#176b46}</style>
+</head>
+<body>
+<div class="top"><h1>📝 امتحان الترم</h1><p>سادسة ابتدائي · إنجليزي · الترم الأول</p></div>
+<div class="wrap">
+<div class="draft">مسودة للمراجعة فقط - مش منشورة ومش ظاهرة في الموقع</div>
+<div id="start" class="card">
+ <h2 style="margin:0 0 6px">بنك أسئلة زي الامتحان</h2>
+ <p style="margin:0">٣٠ سؤال على الترم كله. جاوب لوحدك من غير تلميحات، وهتشوف درجتك في الآخر. تقدر تسمع كل سؤال بالصوت.</p>
+ <button class="big" id="go">ابدأ الامتحان ▶</button>
+ <a class="big alt" href="../">⬅ رجوع للدروس</a>
+</div>
+<div id="exam" class="card hide">
+ <div class="meta"><span id="cnt"></span><span id="tm">٠٠:٠٠</span></div>
+ <div class="bar"><i id="pb"></i></div>
+ <button class="big alt" id="spk">🔊 اسمع السؤال</button>
+ <div class="qt" id="qt"></div>
+ <div id="opts"></div>
+ <div class="nav"><button class="big" id="prev">السابق</button><button class="big" id="next">التالي</button></div>
+</div>
+<div id="wr" class="card hide"><h2 style="margin:0 0 6px">✍️ الجزء الكتابي</h2><p style="margin:0 0 6px">اكتب إجاباتك بنفسك زي الامتحان بالظبط. بعد ما تخلص هتشوف الإجابة النموذجية تقارن بيها، ومعلمك أو ولي أمرك يصححلك.</p><div id="wrbody"></div><button class="big" id="wdone">سلّم الإجابات وشوف الدرجة ✅</button></div>
+<div id="res" class="card hide">
+ <div class="score" id="sc"></div>
+ <div id="msg" style="text-align:center;font-weight:800;font-size:22px"></div>
+ <h3>راجع إجاباتك</h3>
+ <div id="rv"></div>
+ <button class="big" id="again">امتحان جديد (ترتيب مختلف) 🔁</button>
+ <a class="big alt" href="../">⬅ رجوع للدروس</a>
+</div>
+<div id="rwb" class="card hide"><h3>✍️ إجاباتك في الجزء الكتابي (قارنها بالنموذج)</h3><div id="rv2"></div></div>
+<div class="foot">إيلاف كيدز · مسودة نسخة تجريبية</div>
+</div>
+<audio id="au" preload="none"></audio>
+<script>
+var DATA={"qs": [{"id": "e6_exam_q01", "q": "Tourists come to Egypt to ___ the ancient sites.", "o": ["visit", "make", "play"], "a": 0, "lt": "A Day in Egypt", "p": 8}, {"id": "e6_exam_q02", "q": "Visitors can ___ and dive.", "o": ["fly", "snorkel", "drive"], "a": 1, "lt": "Ras Mohamed", "p": 11}, {"id": "e6_exam_q03", "q": "She ___ study in the afternoon.", "o": ["isn't", "don't", "doesn't"], "a": 2, "lt": "The Present Simple", "p": 13}, {"id": "e6_exam_q04", "q": "Looms are machines for making ___.", "o": ["cloth", "fish", "bread"], "a": 0, "lt": "Egyptian Villages", "p": 14}, {"id": "e6_exam_q05", "q": "Fady's favorite subject is ___.", "o": ["English", "P.E.", "math"], "a": 1, "lt": "A Day in My School", "p": 16}, {"id": "e6_exam_q06", "q": "The main header is the ___ of the poster.", "o": ["end", "picture", "title"], "a": 2, "lt": "Think and Create: Poster", "p": 18}, {"id": "e6_exam_q07", "q": "In Aswan people sit in the ___.", "o": ["shade", "rain", "sea"], "a": 0, "lt": "How's the Weather?", "p": 24}, {"id": "e6_exam_q08", "q": "Present continuous is for actions happening ___.", "o": ["yesterday", "now", "every year"], "a": 1, "lt": "Present Continuous", "p": 26}, {"id": "e6_exam_q09", "q": "Crocodiles ___ in the Nile.", "o": ["sleep on trees", "fly", "live"], "a": 2, "lt": "The Wonderful Nile River", "p": 27}, {"id": "e6_exam_q10", "q": "We write stories in the ___ tense.", "o": ["past simple", "future", "present continuous"], "a": 0, "lt": "Trip to Wadi El Rayan", "p": 31}, {"id": "e6_exam_q11", "q": "A fact card has a picture and ___ facts.", "o": ["ten", "three", "no"], "a": 1, "lt": "My Egyptian Wildlife Snapshot", "p": 34}, {"id": "e6_exam_q12", "q": "A traffic officer helps people ___ the road.", "o": ["buy", "paint", "cross"], "a": 2, "lt": "Jobs That Help the Community", "p": 37}, {"id": "e6_exam_q13", "q": "The moral: don't judge people by how they ___.", "o": ["look", "speak", "walk"], "a": 0, "lt": "The Proud Rose", "p": 42}, {"id": "e6_exam_q14", "q": "mechanic has ___ syllables.", "o": ["two", "three", "one"], "a": 1, "lt": "Syllables and Stress", "p": 45}, {"id": "e6_exam_q15", "q": "Tiny gold particles can help doctors fight ___.", "o": ["rain", "noise", "cancer"], "a": 2, "lt": "An Egyptian Hero", "p": 46}, {"id": "e6_exam_q16", "q": "Always throw your rubbish in the ___.", "o": ["bin", "street", "sea"], "a": 0, "lt": "Think and Create: Community Poster", "p": 48}, {"id": "e6_exam_q17", "q": "She ___ to school every day.", "o": ["go", "goes", "going"], "a": 1, "lt": "Review 1", "p": 0}, {"id": "e6_exam_q18", "q": "To survive means to ___ for a long time.", "o": ["break", "disappear", "continue to exist"], "a": 2, "lt": "Egypt: Past and Present", "p": 55}, {"id": "e6_exam_q19", "q": "We ___ listen to the teacher carefully.", "o": ["must", "mustn't", "shouldn't"], "a": 0, "lt": "Must and Should", "p": 60}, {"id": "e6_exam_q20", "q": "Natural gas is used for ___.", "o": ["swimming", "cooking", "drawing"], "a": 1, "lt": "Gifts from Under the Ground", "p": 62}, {"id": "e6_exam_q21", "q": "Plastic is made from ___.", "o": ["trees", "sand", "oil"], "a": 2, "lt": "Man-Made Resources", "p": 65}, {"id": "e6_exam_q22", "q": "The High Dam stops the river from ___.", "o": ["flooding", "flowing", "moving"], "a": 0, "lt": "Think and Create: The High Dam", "p": 67}, {"id": "e6_exam_q23", "q": "Visitors ask for help at the information ___.", "o": ["tour", "desk", "luggage"], "a": 1, "lt": "A Trip Through Time", "p": 70}, {"id": "e6_exam_q24", "q": "The cable car is a main ___.", "o": ["school", "problem", "attraction"], "a": 2, "lt": "A Dream Comes True", "p": 73}, {"id": "e6_exam_q25", "q": "'I think it is smart' is an ___.", "o": ["opinion", "fact", "number"], "a": 0, "lt": "Egypt Goes Green", "p": 79}, {"id": "e6_exam_q26", "q": "The Lotus Chalice is made of ___.", "o": ["gold only", "alabaster", "plastic"], "a": 1, "lt": "Think and Create: Display Board", "p": 81}, {"id": "e6_exam_q27", "q": "curious means wanting to ___ more.", "o": ["buy", "sleep", "learn"], "a": 2, "lt": "Water Vocabulary", "p": 86}, {"id": "e6_exam_q28", "q": "The teacher said it was a ___ idea.", "o": ["wonderful", "bad", "strange"], "a": 0, "lt": "The Water Savers: Part 1", "p": 87}, {"id": "e6_exam_q29", "q": "Mr. Youssef is the school ___.", "o": ["driver", "cleaner", "doctor"], "a": 1, "lt": "The Water Savers: Part 2", "p": 89}, {"id": "e6_exam_q30", "q": "The story shows the power of ___.", "o": ["luck", "money", "teamwork"], "a": 2, "lt": "Story Activities and Writing", "p": 90}]};
+var AR='٠١٢٣٤٥٦٧٨٩';function ad(n){return String(n).replace(/[0-9]/g,function(d){return AR.charAt(d)})}
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.appendChild(document.createTextNode(x));return e}
+var au=$('au'),Q=[],ans=[],i=0,t0=0,tmr=null;
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var x=a[k];a[k]=a[j];a[j]=x}return a}
+function clock(){var s=Math.floor((new Date().getTime()-t0)/1000),m=Math.floor(s/60);s=s%60;$('tm').firstChild.nodeValue=ad((m<10?'0':'')+m+':'+(s<10?'0':'')+s)}
+function start(rand){Q=rand?shuffle(DATA.qs):DATA.qs.slice();ans=[];for(var k=0;k<Q.length;k++)ans.push(null);i=0;
+ $('start').className='card hide';$('res').className='card hide';$('exam').className='card';t0=new Date().getTime();$('tm').appendChild(document.createTextNode(''));
+ if(tmr)clearInterval(tmr);tmr=setInterval(clock,1000);show()}
+function show(){au.pause();var q=Q[i];$('cnt').innerHTML='';$('cnt').appendChild(document.createTextNode('سؤال '+ad(i+1)+' من '+ad(Q.length)));
+ $('pb').style.width=Math.round((i+1)*100/Q.length)+'%';$('qt').setAttribute('dir','auto');$('qt').innerHTML='';$('qt').appendChild(document.createTextNode(q.q));
+ var o=$('opts');o.innerHTML='';
+ for(var k=0;k<q.o.length;k++){(function(k){var b=el('button','opt'+(ans[i]===k?' sel':''),q.o[k]);b.setAttribute('dir','auto');b.onclick=function(){ans[i]=k;show()};o.appendChild(b)})(k)}
+ $('prev').className='big'+(i===0?' off':'');$('next').firstChild.nodeValue=(i===Q.length-1?'إنهاء وشوف الدرجة':'التالي');
+ $('spk').firstChild.nodeValue='🔊 اسمع السؤال'}
+$('spk').onclick=function(){au.onerror=function(){$('spk').firstChild.nodeValue='الصوت لسه مش جاهز'};au.src='audio/'+Q[i].id+'.mp3';au.play()};
+$('prev').onclick=function(){if(i>0){i--;show()}};
+$('next').onclick=function(){if(i<Q.length-1){i++;show();return}
+ var un=0;for(var k=0;k<ans.length;k++)if(ans[k]===null)un++;
+ if(un>0&&!confirm('لسه في '+ad(un)+' سؤال من غير إجابة. تنهي الامتحان؟'))return;finish()};
+function finish(){au.pause();clearInterval(tmr);var r=0,rv=$('rv');rv.innerHTML='';
+ for(var k=0;k<Q.length;k++){var q=Q[k],ok=ans[k]===q.a;if(ok)r++;
+  var d=el('div','rv');d.setAttribute('dir','auto');d.appendChild(el('span','',ad(k+1)+') '+q.q+' '));
+  if(ok){d.appendChild(el('span','','✅'))}else{var b=el('b','','❌ الصح: '+q.o[q.a]);d.appendChild(b);d.appendChild(el('span','',' (راجع '+q.lt+'، صفحة '+ad(q.p)+')'))}
+  rv.appendChild(d)}
+ $('sc').innerHTML='';$('sc').appendChild(document.createTextNode(ad(r)+' / '+ad(Q.length)));
+ var p=r/Q.length;$('msg').innerHTML='';$('msg').appendChild(document.createTextNode(p>=0.9?'ممتاز! 🌟':p>=0.75?'جيد جداً 👏':p>=0.5?'كويس، راجع الأخطاء وجرّب تاني 💪':'محتاج مراجعة أكتر، ارجع للدروس واسمعها تاني 📖'));
+ $('exam').className='card hide';$('res').className='card'}
+$('go').onclick=function(){start(false)};
+$('again').onclick=function(){start(true)};
+
+var WR=[{"t": "ex", "title": "Read and extract", "p": "Mona lives in a small village near the Nile. Every morning she waters the plants with her father. They must use water wisely because it is precious. In the afternoon, she can help her mother cook.", "dir": "ltr", "qs": [["Extract the name of a river from the paragraph.", "Nile"], ["Extract a word that means \"very valuable\".", "precious"], ["Extract a sentence with \"must\".", "They must use water wisely because it is precious."]]}, {"t": "comp", "title": "Writing", "p": "Write 5 sentences about how we can save water at home.", "dir": "ltr", "tips": ["Use must or should.", "Give two examples.", "End with a closing sentence."], "qs": [["Write here:", "Model: We must turn off the tap when we brush our teeth. We should fix leaking pipes. We should use a bucket to wash the car. We must not waste water. Saving water helps everyone."]]}, {"t": "ess", "title": "Short answer", "p": "", "dir": "ltr", "qs": [["What is the difference between the Present Simple and the Present Continuous? Give one example for each.", "Present Simple is for habits: She goes to school every day. Present Continuous is for now: She is reading a book now."], ["Why is the High Dam important for Egypt?", "It stores water, controls floods, and produces electricity."]]}];
+var WL={ex:'استخرج من الفقرة',ess:'سؤال مقالي',comp:'موضوع تعبير',prob:'مسألة'};
+var WLE={ex:'Find in the paragraph',ess:'Short answer',comp:'Writing',prob:''};
+function wnum(n){return ad(n)}
+function buildW(){var c=$('wrbody');c.innerHTML='';var n=0;
+ for(var b=0;b<WR.length;b++){var B=WR[b],box=el('div','wb');var h=el('div','wh',(B.dir==='ltr'?WLE[B.t]||B.title:B.title));box.appendChild(h);
+  if(B.p){var p=el('div','wp',B.p);p.setAttribute('dir',B.dir||'rtl');box.appendChild(p)}
+  if(B.tips){var u=el('ul','wt');for(var k=0;k<B.tips.length;k++)u.appendChild(el('li','',B.tips[k]));u.setAttribute('dir',B.dir||'rtl');box.appendChild(u)}
+  for(var k=0;k<B.qs.length;k++){n++;var l=el('div','wq',(B.dir==='ltr'?String(n):wnum(n))+') '+B.qs[k][0]);l.setAttribute('dir',B.dir||'rtl');box.appendChild(l);
+   var t=document.createElement('textarea');t.className='wa';t.id='wa'+b+'_'+k;t.rows=(B.t==='comp'?8:3);t.setAttribute('dir',B.dir||'rtl');t.setAttribute('placeholder',B.dir==='ltr'?'Write your answer here':'اكتب إجابتك هنا');box.appendChild(t)}
+  c.appendChild(box)}}
+function showW(){au.pause();$('exam').className='card hide';$('wr').className='card';window.scrollTo(0,0)}
+function revW(){var rv=$('rv2');rv.innerHTML='';var n=0;
+ for(var b=0;b<WR.length;b++){var B=WR[b];
+  for(var k=0;k<B.qs.length;k++){n++;var v=$('wa'+b+'_'+k).value;var d=el('div','rv');d.setAttribute('dir',B.dir||'rtl');
+   d.appendChild(el('div','',(B.dir==='ltr'?String(n):wnum(n))+') '+B.qs[k][0]));
+   var m=el('div','wmine',(v.replace(/\s/g,'')?v:'(ما كتبتش إجابة)'));d.appendChild(m);
+   var a=el('div','wmodel',(B.dir==='ltr'?'Model answer: ':'الإجابة النموذجية: ')+B.qs[k][1]);d.appendChild(a);rv.appendChild(d)}}}
+var finish0=finish;
+finish=function(){if(!WSEEN){WSEEN=true;showW();return}finish0();revW()};
+var WSEEN=false;
+var start0=start;
+start=function(r){WSEEN=false;buildW();$('wr').className='card hide';start0(r)};
+$('wdone').onclick=function(){$('wr').className='card hide';finish0();revW();$('res').className='card';$('rwb').className='card'};
+</script>
+</body>
+</html>
