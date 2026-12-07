@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>المدرسة - سادسة ابتدائي رياضيات - إيلاف كيدز (مسودة)</title>
+<meta name="theme-color" content="#7048e8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:#f1ecff;color:#2b2540;font-size:18px;line-height:1.6}
+.top{background:#7048e8;color:#fff;padding:14px 16px;text-align:center}
+.top h1{margin:0;font-size:22px;font-weight:800}
+.top p{margin:2px 0 0;font-size:15px;opacity:.95}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.draft{background:#fff;border:2px dashed #7048e8;color:#5a35c8;border-radius:12px;padding:8px 12px;text-align:center;font-weight:700;margin-bottom:12px;font-size:15px}
+.card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.big{display:block;width:100%;border:0;border-radius:18px;background:#7048e8;color:#fff;font-family:inherit;font-size:22px;font-weight:800;padding:16px;margin:10px 0;cursor:pointer;text-align:center;text-decoration:none}
+.big.alt{background:#2bb673}
+.big.off{background:#bbb}
+.bar{height:12px;background:#ddd4ff;border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:12px;background:#7048e8;width:0}
+.meta{display:flex;justify-content:space-between;font-weight:700;color:#5a35c8}
+.qt{font-size:24px;font-weight:800;margin:10px 0}
+.opt{display:block;width:100%;border:3px solid #d4c8ff;background:#fff;border-radius:14px;font-family:inherit;font-size:22px;font-weight:800;padding:14px;margin:10px 0;cursor:pointer;color:#2b2540;text-align:right}
+.opt.sel{background:#e6dcff;border-color:#7048e8}
+.opt.good{background:#d3f5e3;border-color:#2bb673}
+.opt.bad{background:#ffd9d9;border-color:#e03131}
+.nav{display:flex;margin-top:8px}
+.nav button{flex:1;margin:0 4px}
+.score{font-size:46px;font-weight:800;text-align:center;color:#7048e8}
+.rv{border-bottom:1px solid #eee;padding:8px 0;font-size:17px}
+.rv b{color:#e03131}
+.hide{display:none}
+.foot{text-align:center;color:#8a7fb0;font-size:14px;padding:16px}
+.wb{background:#faf7ff;border:2px solid #ddd4ff;border-radius:16px;padding:12px;margin:12px 0}.wh{display:inline-block;background:#7048e8;color:#fff;border-radius:10px;padding:2px 12px;font-weight:800;font-size:16px;margin-bottom:8px}.wp{background:#fff;border-radius:12px;padding:10px;font-size:20px;line-height:2;margin:6px 0}.wt{margin:6px 0;font-size:16px;color:#5a35c8}.wq{font-weight:800;margin:10px 0 4px}.wa{width:100%;font-family:inherit;font-size:19px;border:2px solid #cfc3ff;border-radius:12px;padding:10px;line-height:1.8}.wmine{background:#fff;border-radius:10px;padding:8px;margin:4px 0;white-space:pre-wrap}.wmodel{background:#e8fbf1;border-radius:10px;padding:8px;margin:4px 0;font-weight:700;color:#176b46}</style>
+</head>
+<body>
+<div class="top"><h1>📝 امتحان الترم</h1><p>سادسة ابتدائي · رياضيات · الترم الأول</p></div>
+<div class="wrap">
+<div class="draft">مسودة للمراجعة فقط - مش منشورة ومش ظاهرة في الموقع</div>
+<div id="start" class="card">
+ <h2 style="margin:0 0 6px">بنك أسئلة زي الامتحان</h2>
+ <p style="margin:0">٣٠ سؤال على الترم كله. جاوب لوحدك من غير تلميحات، وهتشوف درجتك في الآخر. تقدر تسمع كل سؤال بالصوت.</p>
+ <button class="big" id="go">ابدأ الامتحان ▶</button>
+ <a class="big alt" href="../">⬅ رجوع للدروس</a>
+</div>
+<div id="exam" class="card hide">
+ <div class="meta"><span id="cnt"></span><span id="tm">٠٠:٠٠</span></div>
+ <div class="bar"><i id="pb"></i></div>
+ <button class="big alt" id="spk">🔊 اسمع السؤال</button>
+ <div class="qt" id="qt"></div>
+ <div id="opts"></div>
+ <div class="nav"><button class="big" id="prev">السابق</button><button class="big" id="next">التالي</button></div>
+</div>
+<div id="wr" class="card hide"><h2 style="margin:0 0 6px">✍️ الجزء الكتابي</h2><p style="margin:0 0 6px">اكتب إجاباتك بنفسك زي الامتحان بالظبط. بعد ما تخلص هتشوف الإجابة النموذجية تقارن بيها، ومعلمك أو ولي أمرك يصححلك.</p><div id="wrbody"></div><button class="big" id="wdone">سلّم الإجابات وشوف الدرجة ✅</button></div>
+<div id="res" class="card hide">
+ <div class="score" id="sc"></div>
+ <div id="msg" style="text-align:center;font-weight:800;font-size:22px"></div>
+ <h3>راجع إجاباتك</h3>
+ <div id="rv"></div>
+ <button class="big" id="again">امتحان جديد (ترتيب مختلف) 🔁</button>
+ <a class="big alt" href="../">⬅ رجوع للدروس</a>
+</div>
+<div id="rwb" class="card hide"><h3>✍️ إجاباتك في الجزء الكتابي (قارنها بالنموذج)</h3><div id="rv2"></div></div>
+<div class="foot">إيلاف كيدز · مسودة نسخة تجريبية</div>
+</div>
+<audio id="au" preload="none"></audio>
+<script>
+var DATA={"qs": [{"id": "m6_exam_q01", "q": "العدد 45 يقبل القسمة على:", "o": ["5", "2", "10"], "a": 0, "lt": "قابلية القسمة", "p": 1}, {"id": "m6_exam_q02", "q": "العامل المشترك الأكبر للعددين 12 و 18:", "o": ["3", "6", "12"], "a": 1, "lt": "تحليل العدد إلى عوامله الأولية", "p": 3}, {"id": "m6_exam_q03", "q": "الأس في 7^5 هو:", "o": ["35", "7", "5"], "a": 2, "lt": "كتابة تعبيرات عددية باستخدام الأسس", "p": 5}, {"id": "m6_exam_q04", "q": "نبدأ بحل:", "o": ["الأقواس", "الجمع", "الطرح"], "a": 0, "lt": "تبسيط التعبيرات العددية", "p": 8}, {"id": "m6_exam_q05", "q": "العدد الذي لا هو موجب ولا سالب:", "o": ["1", "صفر", "−1"], "a": 1, "lt": "استخدام خط الأعداد لوصف البيانات", "p": 15}, {"id": "m6_exam_q06", "q": "−2 ... −7", "o": ["يساوي", "أصغر من", "أكبر من"], "a": 2, "lt": "استخدام خط الأعداد والرموز لمقارنة الأعداد", "p": 19}, {"id": "m6_exam_q07", "q": "العدد النسبي مقامه:", "o": ["لا يساوي صفر", "يساوي صفر", "سالب فقط"], "a": 0, "lt": "تحليل الأعداد النسبية باستخدام النماذج", "p": 23}, {"id": "m6_exam_q08", "q": "0.25 ... 1/4", "o": ["أكبر من", "يساوي", "أصغر من"], "a": 1, "lt": "مقارنة الأعداد النسبية وترتيبها", "p": 26}, {"id": "m6_exam_q09", "q": "القيمة المطلقة تمثل:", "o": ["الجمع", "الإشارة", "البعد عن الصفر"], "a": 2, "lt": "استكشاف القيمة المطلقة", "p": 28}, {"id": "m6_exam_q10", "q": "الأكبر قيمة مطلقة بين −2 و −6:", "o": ["−6", "−2", "متساويان"], "a": 0, "lt": "مقارنة القيمة المطلقة", "p": 31}, {"id": "m6_exam_q11", "q": "في 3س + 5 المعامل هو:", "o": ["5", "3", "س"], "a": 1, "lt": "تحليل التعبيرات الرياضية", "p": 39}, {"id": "m6_exam_q12", "q": "إذا كانت س = 5 فإن 2س − 3 =", "o": ["8", "13", "7"], "a": 2, "lt": "استكشاف مقادير جبرية", "p": 43}, {"id": "m6_exam_q13", "q": "إذا كانت س = 3 فإن 2س^2 =", "o": ["18", "36", "12"], "a": 0, "lt": "ترتيب العمليات والأسس", "p": 47}, {"id": "m6_exam_q14", "q": "3(س + ص) عندما س=2 و ص=3:", "o": ["11", "15", "12"], "a": 1, "lt": "إيجاد قيمة المقدار الجبري", "p": 50}, {"id": "m6_exam_q15", "q": "ثمن 3 كتب سعر الكتاب ك:", "o": ["ك÷3", "ك+3", "3ك"], "a": 2, "lt": "تطبيقات على المقادير الجبرية", "p": 52}, {"id": "m6_exam_q16", "q": "المقداران المتكافئان لهما:", "o": ["نفس القيمة دائماً", "قيم مختلفة", "لا قيمة"], "a": 0, "lt": "تحديد المقادير الجبرية المتكافئة", "p": 55}, {"id": "m6_exam_q17", "q": "للتأكد من الحل نقوم بـ:", "o": ["الحذف", "التعويض", "الجمع"], "a": 1, "lt": "حل المعادلات الجبرية", "p": 59}, {"id": "m6_exam_q18", "q": "المتباينة لها:", "o": ["لا قيم", "قيمة واحدة", "قيم كثيرة"], "a": 2, "lt": "استكشاف المتباينات", "p": 61}, {"id": "m6_exam_q19", "q": "عند القسمة على عدد سالب:", "o": ["نعكس العلامة", "لا نغير", "نحذفها"], "a": 0, "lt": "حل المتباينات", "p": 64}, {"id": "m6_exam_q20", "q": "المتغير الذي نغيره بحرية:", "o": ["التابع", "المستقل", "الثابت"], "a": 1, "lt": "العلاقة بين المتغير التابع والمتغير المستقل", "p": 69}, {"id": "m6_exam_q21", "q": "إذا كانت (س,ص): (1,2) (2,4) (3,6) فإن ص =", "o": ["3س", "س+2", "2س"], "a": 2, "lt": "تحليل العلاقة بين المتغير التابع والمستقل", "p": 74}, {"id": "m6_exam_q22", "q": "العلاقة المنتظمة يمثلها:", "o": ["خط مستقيم", "دائرة", "مثلث"], "a": 0, "lt": "التمثيل البياني للمتغيرات التابعة والمستقلة", "p": 76}, {"id": "m6_exam_q23", "q": "نجمع البيانات بـ:", "o": ["النوم", "الاستبيان", "القفز"], "a": 1, "lt": "البيانات والأسئلة الإحصائية", "p": 81}, {"id": "m6_exam_q24", "q": "5 ظهرت 4 مرات، 6 ظهرت 3 مرات، 7 ظهرت 3 مرات. المجموع:", "o": ["13", "7", "10"], "a": 2, "lt": "استكشاف الجدول التكراري", "p": 85}, {"id": "m6_exam_q25", "q": "الفئات في المدرج تكون:", "o": ["متساوية الطول", "مختلفة جداً", "فارغة"], "a": 0, "lt": "تمثيل البيانات بالمدرج التكراري", "p": 88}, {"id": "m6_exam_q26", "q": "عدد القيم في ملخص المخطط الصندوقي:", "o": ["3", "5", "7"], "a": 1, "lt": "استكشاف المخطط الصندوقي", "p": 90}, {"id": "m6_exam_q27", "q": "نقرأ من التمثيل:", "o": ["الاسم", "اللون", "أكبر وأصغر قيمة"], "a": 2, "lt": "تطبيقات على التمثيلات البيانية", "p": 94}, {"id": "m6_exam_q28", "q": "الوسط الحسابي للأعداد 5 و 5 و 5:", "o": ["5", "15", "3"], "a": 0, "lt": "توازن مجموعات البيانات", "p": 99}, {"id": "m6_exam_q29", "q": "الوسط الحسابي =", "o": ["الفرق", "المجموع ÷ العدد", "الأكبر"], "a": 1, "lt": "تفسير الوسط الحسابي", "p": 102}, {"id": "m6_exam_q30", "q": "القيمة المتطرفة تؤثر على:", "o": ["لا شيء", "المنوال فقط", "الوسط الحسابي"], "a": 2, "lt": "استكشاف الوسيط والمنوال والقيم المتطرفة", "p": 105}]};
+var AR='٠١٢٣٤٥٦٧٨٩';function ad(n){return String(n).replace(/[0-9]/g,function(d){return AR.charAt(d)})}
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.appendChild(document.createTextNode(x));return e}
+var au=$('au'),Q=[],ans=[],i=0,t0=0,tmr=null;
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var x=a[k];a[k]=a[j];a[j]=x}return a}
+function clock(){var s=Math.floor((new Date().getTime()-t0)/1000),m=Math.floor(s/60);s=s%60;$('tm').firstChild.nodeValue=ad((m<10?'0':'')+m+':'+(s<10?'0':'')+s)}
+function start(rand){Q=rand?shuffle(DATA.qs):DATA.qs.slice();ans=[];for(var k=0;k<Q.length;k++)ans.push(null);i=0;
+ $('start').className='card hide';$('res').className='card hide';$('exam').className='card';t0=new Date().getTime();$('tm').appendChild(document.createTextNode(''));
+ if(tmr)clearInterval(tmr);tmr=setInterval(clock,1000);show()}
+function show(){au.pause();var q=Q[i];$('cnt').innerHTML='';$('cnt').appendChild(document.createTextNode('سؤال '+ad(i+1)+' من '+ad(Q.length)));
+ $('pb').style.width=Math.round((i+1)*100/Q.length)+'%';$('qt').setAttribute('dir','auto');$('qt').innerHTML='';$('qt').appendChild(document.createTextNode(q.q));
+ var o=$('opts');o.innerHTML='';
+ for(var k=0;k<q.o.length;k++){(function(k){var b=el('button','opt'+(ans[i]===k?' sel':''),q.o[k]);b.setAttribute('dir','auto');b.onclick=function(){ans[i]=k;show()};o.appendChild(b)})(k)}
+ $('prev').className='big'+(i===0?' off':'');$('next').firstChild.nodeValue=(i===Q.length-1?'إنهاء وشوف الدرجة':'التالي');
+ $('spk').firstChild.nodeValue='🔊 اسمع السؤال'}
+$('spk').onclick=function(){au.onerror=function(){$('spk').firstChild.nodeValue='الصوت لسه مش جاهز'};au.src='audio/'+Q[i].id+'.mp3';au.play()};
+$('prev').onclick=function(){if(i>0){i--;show()}};
+$('next').onclick=function(){if(i<Q.length-1){i++;show();return}
+ var un=0;for(var k=0;k<ans.length;k++)if(ans[k]===null)un++;
+ if(un>0&&!confirm('لسه في '+ad(un)+' سؤال من غير إجابة. تنهي الامتحان؟'))return;finish()};
+function finish(){au.pause();clearInterval(tmr);var r=0,rv=$('rv');rv.innerHTML='';
+ for(var k=0;k<Q.length;k++){var q=Q[k],ok=ans[k]===q.a;if(ok)r++;
+  var d=el('div','rv');d.setAttribute('dir','auto');d.appendChild(el('span','',ad(k+1)+') '+q.q+' '));
+  if(ok){d.appendChild(el('span','','✅'))}else{var b=el('b','','❌ الصح: '+q.o[q.a]);d.appendChild(b);d.appendChild(el('span','',' (راجع '+q.lt+'، صفحة '+ad(q.p)+')'))}
+  rv.appendChild(d)}
+ $('sc').innerHTML='';$('sc').appendChild(document.createTextNode(ad(r)+' / '+ad(Q.length)));
+ var p=r/Q.length;$('msg').innerHTML='';$('msg').appendChild(document.createTextNode(p>=0.9?'ممتاز! 🌟':p>=0.75?'جيد جداً 👏':p>=0.5?'كويس، راجع الأخطاء وجرّب تاني 💪':'محتاج مراجعة أكتر، ارجع للدروس واسمعها تاني 📖'));
+ $('exam').className='card hide';$('res').className='card'}
+$('go').onclick=function(){start(false)};
+$('again').onclick=function(){start(true)};
+
+var WR=[{"t": "ex", "title": "حل المسائل", "p": "اكتب خطوات الحل.", "qs": [["هل العدد 4320 يقبل القسمة على 3؟ ولماذا؟", "نعم. مجموع أرقامه 4 + 3 + 2 + 0 = 9، و9 يقبل القسمة على 3."], ["حلل العدد 60 إلى عوامله الأولية.", "60 = 2 × 2 × 3 × 5 = 2² × 3 × 5"], ["احسب قيمة: 2³ + 3²", "8 + 9 = 17"], ["قارن بين العددين -3 و -5 بوضع علامة (>) أو (<).", "-3 > -5 لأن -3 على خط الأعداد على يمين -5."], ["أوجد القيمة المطلقة للعدد -7.", "|-7| = 7"], ["أوجد قيمة المقدار 3أ + 2 عندما أ = 4.", "3 × 4 + 2 = 14"], ["حل المعادلة: س + 8 = 15", "س = 15 - 8 = 7"], ["حل المتباينة: س - 3 > 2", "س > 5"]]}, {"t": "prob", "title": "مسألة إحصائية", "p": "درجات خمسة طلاب في اختبار هي: 4، 6، 8، 10، 12.", "qs": [["أوجد الوسط الحسابي.", "(4 + 6 + 8 + 10 + 12) ÷ 5 = 40 ÷ 5 = 8"], ["أوجد الوسيط.", "نرتب الأعداد، والعدد الأوسط هو 8."], ["أوجد المدى.", "المدى = أكبر قيمة - أصغر قيمة = 12 - 4 = 8"]]}, {"t": "ess", "title": "أسئلة مقالية", "p": "", "qs": [["اشرح كيف تعرف أن العدد يقبل القسمة على 9.", "أجمع أرقام العدد، فإذا كان المجموع يقبل القسمة على 9 فالعدد يقبل القسمة على 9. مثل: 729 لأن 7 + 2 + 9 = 18."], ["ما الفرق بين المعادلة والمتباينة؟ مثّل لكل منهما.", "المعادلة فيها علامة التساوي ولها قيمة محددة مثل س + 2 = 5. والمتباينة فيها علامة مثل > أو < ولها عدة حلول مثل س + 2 > 5."], ["ما المتغير المستقل والمتغير التابع؟ مثّل لذلك.", "المتغير المستقل هو الذي نختاره، والتابع تتغير قيمته حسب المستقل. مثل: عدد الساعات (مستقل) والأجر (تابع)."]]}];
+var WL={ex:'استخرج من الفقرة',ess:'سؤال مقالي',comp:'موضوع تعبير',prob:'مسألة'};
+var WLE={ex:'Find in the paragraph',ess:'Short answer',comp:'Writing',prob:''};
+function wnum(n){return ad(n)}
+function buildW(){var c=$('wrbody');c.innerHTML='';var n=0;
+ for(var b=0;b<WR.length;b++){var B=WR[b],box=el('div','wb');var h=el('div','wh',(B.dir==='ltr'?WLE[B.t]||B.title:B.title));box.appendChild(h);
+  if(B.p){var p=el('div','wp',B.p);p.setAttribute('dir',B.dir||'rtl');box.appendChild(p)}
+  if(B.tips){var u=el('ul','wt');for(var k=0;k<B.tips.length;k++)u.appendChild(el('li','',B.tips[k]));u.setAttribute('dir',B.dir||'rtl');box.appendChild(u)}
+  for(var k=0;k<B.qs.length;k++){n++;var l=el('div','wq',(B.dir==='ltr'?String(n):wnum(n))+') '+B.qs[k][0]);l.setAttribute('dir',B.dir||'rtl');box.appendChild(l);
+   var t=document.createElement('textarea');t.className='wa';t.id='wa'+b+'_'+k;t.rows=(B.t==='comp'?8:3);t.setAttribute('dir',B.dir||'rtl');t.setAttribute('placeholder',B.dir==='ltr'?'Write your answer here':'اكتب إجابتك هنا');box.appendChild(t)}
+  c.appendChild(box)}}
+function showW(){au.pause();$('exam').className='card hide';$('wr').className='card';window.scrollTo(0,0)}
+function revW(){var rv=$('rv2');rv.innerHTML='';var n=0;
+ for(var b=0;b<WR.length;b++){var B=WR[b];
+  for(var k=0;k<B.qs.length;k++){n++;var v=$('wa'+b+'_'+k).value;var d=el('div','rv');d.setAttribute('dir',B.dir||'rtl');
+   d.appendChild(el('div','',(B.dir==='ltr'?String(n):wnum(n))+') '+B.qs[k][0]));
+   var m=el('div','wmine',(v.replace(/\s/g,'')?v:'(ما كتبتش إجابة)'));d.appendChild(m);
+   var a=el('div','wmodel',(B.dir==='ltr'?'Model answer: ':'الإجابة النموذجية: ')+B.qs[k][1]);d.appendChild(a);rv.appendChild(d)}}}
+var finish0=finish;
+finish=function(){if(!WSEEN){WSEEN=true;showW();return}finish0();revW()};
+var WSEEN=false;
+var start0=start;
+start=function(r){WSEEN=false;buildW();$('wr').className='card hide';start0(r)};
+$('wdone').onclick=function(){$('wr').className='card hide';finish0();revW();$('res').className='card';$('rwb').className='card'};
+</script>
+</body>
+</html>
