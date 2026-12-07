@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>المدرسة - سادسة ابتدائي دين إسلامي - إيلاف كيدز (مسودة)</title>
+<meta name="theme-color" content="#ff5d73">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:#fff4ec;color:#3a2a2a;font-size:18px;line-height:1.6}
+.top{background:#ff5d73;color:#fff;padding:14px 16px;text-align:center}
+.top h1{margin:0;font-size:22px;font-weight:800}
+.top p{margin:2px 0 0;font-size:15px;opacity:.95}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.draft{background:#fff;border:2px dashed #ff5d73;color:#c2253d;border-radius:12px;padding:8px 12px;text-align:center;font-weight:700;margin-bottom:12px;font-size:15px}
+.book{background:#ffd95a;border-radius:18px;padding:14px 16px;margin:10px 0}
+.book b{display:block;font-size:21px}
+.book span{font-size:16px}
+.bigplay{display:block;width:100%;border:0;border-radius:18px;background:#2bb673;color:#fff;font-family:inherit;font-size:22px;font-weight:800;padding:16px;margin:10px 0;cursor:pointer}
+.bigplay.playing{background:#e8590c}
+.card{background:#fff;border-radius:18px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08);overflow:hidden}
+.ch{display:block;width:100%;border:0;background:#fff;text-align:right;font-family:inherit;font-size:20px;font-weight:800;padding:14px 16px;color:#3a2a2a;cursor:pointer}
+.ch small{display:block;font-size:14px;font-weight:600;color:#8a6d6d}
+.lessons{padding:0 12px 12px;display:none}
+.card.open .lessons{display:block}
+.les{display:block;width:100%;border:0;border-radius:14px;background:#fff0f2;margin:8px 0 0;padding:12px 14px;text-align:right;font-family:inherit;font-size:18px;font-weight:700;color:#3a2a2a;cursor:pointer}
+.les small{display:block;font-size:14px;font-weight:600;color:#8a6d6d}
+.les.soon{background:#eee;color:#999;cursor:default}
+.mini{display:inline-block;border:0;border-radius:12px;background:#2bb673;color:#fff;font-family:inherit;font-size:16px;font-weight:700;padding:8px 14px;margin:8px 0 0 8px;cursor:pointer}
+.view{display:none}
+.view.on{display:block}
+.back{border:0;background:#fff;border-radius:12px;font-family:inherit;font-size:17px;font-weight:700;padding:8px 14px;margin-bottom:8px;cursor:pointer;color:#c2253d}
+.q{background:#fff;border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.q h3{margin:0 0 8px;font-size:19px}
+.opt{display:block;width:100%;border:2px solid #ffc2cb;background:#fff;border-radius:14px;font-family:inherit;font-size:22px;font-weight:800;padding:12px;margin:8px 0;cursor:pointer;color:#3a2a2a}
+.opt.good{background:#d3f5e3;border-color:#2bb673}
+.opt.bad{background:#ffd9d9;border-color:#e03131}
+.fb{min-height:24px;font-weight:700;margin-top:4px}
+.score{background:#fff;border-radius:18px;padding:16px;text-align:center;font-size:22px;font-weight:800;margin:14px 0;display:none}
+.foot{text-align:center;color:#8a6d6d;font-size:14px;padding:16px}
+</style>
+<style>
+#pl{display:none;direction:ltr;margin:12px 0 4px;background:#fff7e0;border:3px solid #ffd84d;border-radius:20px;padding:14px 12px}
+#sk{-webkit-appearance:none;appearance:none;width:100%;height:16px;border-radius:8px;background:#ffd84d;outline:none;margin:14px 0;display:block}
+#sk::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;border-radius:50%;background:#ff5d73;border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#sk::-moz-range-thumb{width:40px;height:40px;border-radius:50%;background:#ff5d73;border:4px solid #fff}
+#tm{display:flex;justify-content:space-between;font-size:20px;font-weight:800;color:#3a2a2a}
+.pb{display:flex;gap:10px;margin-top:10px}
+.pb button{flex:1;border:0;border-radius:16px;font-size:22px;font-weight:800;padding:16px 4px;background:#fff;color:#3a2a2a;box-shadow:0 2px 6px rgba(0,0,0,.15);font-family:inherit}
+.pb button#pp{flex:1.4;background:#2bb673;color:#fff;font-size:28px}
+</style></head>
+<body>
+<div class="top"><h1>المدرسة 🎓</h1><p>سادسة ابتدائي · دين إسلامي · الترم الأول</p></div>
+<div class="wrap">
+<div class="draft">مسودة للمراجعة فقط - مش منشورة ومش ظاهرة في الموقع</div>
+
+<div id="home" class="view on">
+ <div class="book"><b>📖 افتح كتابك معانا!</b><span>كتاب التربية الدينية الإسلامية، الصف السادس الابتدائي، الترم الأول. حطه قدامك وخلّي معاك قلم.</span></div>
+ <button class="bigplay" id="introBtn">▶ اسمع إيلاف: أهلاً بيك في المدرسة</button>
+ <a class="bigplay" href="exam/" style="display:block;text-align:center;text-decoration:none;background:#7048e8">📝 امتحان الترم (بنك الأسئلة)</a>
+ <div id="chapters"></div>
+</div>
+
+<div id="lesson" class="view">
+ <button class="back" id="backBtn">⬅ رجوع للدروس</button>
+ <div class="card" style="padding:14px"><h2 id="lt" style="margin:0 0 4px;font-size:22px"></h2>
+  <div class="book" style="margin:8px 0"><b>📖 افتح كتابك معانا</b><span id="lp"></span></div>
+  <button class="bigplay" id="lessonBtn">▶ اسمع الشرح</button></div>
+ <h2 style="font-size:20px;margin:14px 0 0">جاوب على الأسئلة</h2>
+ <div id="quiz"></div>
+ <div class="score" id="score"></div>
+</div>
+
+<div style="height:64px"></div><div class="foot">إيلاف كيدز · مسودة نسخة تجريبية</div>
+</div>
+<div id="pl"><input type="range" id="sk" min="0" max="1000" value="0" step="1"><div id="tm"><span id="t1">0:00</span><span id="t2">0:00</span></div><div class="pb"><button id="bk">⏪ 10</button><button id="pp">⏸</button><button id="fw">10 ⏩</button></div></div>
+<audio id="au" preload="none"></audio>
+<script>
+var DATA={"unit": "الوحدة", "intro": "r6u1_opener", "chapters": [{"n": 1, "t": "الرحمة والرفق", "p": 7, "lessons": [{"id": "1-1", "t": "الإيمان باليوم الآخر", "p": 7, "a": "r6u1_1-1"}, {"id": "1-2", "t": "سورة المعارج، حفظ وتلاوة وتفسير", "p": 11, "a": "r6u1_1-2"}, {"id": "1-3", "t": "ورتل القرآن ترتيلاً، أحكام الاستعاذة والبسملة", "p": 16, "a": "r6u1_1-3"}, {"id": "1-4", "t": "الحج", "p": 20, "a": "r6u1_1-4"}, {"id": "1-5", "t": "غزوة حنين", "p": 23, "a": "r6u1_1-5"}, {"id": "1-6", "t": "الصحابي الجليل أبو هريرة رضي الله عنه", "p": 28, "a": "r6u1_1-6"}, {"id": "1-7", "t": "الرفق بالحيوان", "p": 33, "a": "r6u1_1-7"}], "open": null, "wrap": "r6u1_wrap"}, {"n": 2, "t": "الأخوة والعلم", "p": 39, "lessons": [{"id": "2-1", "t": "الإيمان بالبعث والنشور", "p": 40, "a": "r6u2_2-1"}, {"id": "2-2", "t": "سورة الحاقة، حفظ وتلاوة وتفسير", "p": 44, "a": "r6u2_2-2"}, {"id": "2-3", "t": "أحكام الميم الساكنة", "p": 50, "a": "r6u2_2-3"}, {"id": "2-4", "t": "أركان الحج", "p": 53, "a": "r6u2_2-4"}, {"id": "2-5", "t": "حصار الطائف", "p": 57, "a": "r6u2_2-5"}, {"id": "2-6", "t": "الإمام أبو حنيفة النعمان", "p": 61, "a": "r6u2_2-6"}, {"id": "2-7", "t": "الاجتهاد في العلم", "p": 64, "a": "r6u2_2-7"}], "open": "r6u2_opener", "wrap": "r6u2_wrap"}, {"n": 3, "t": "التقوى والعمل الصالح", "p": 70, "lessons": [{"id": "3-1", "t": "الإيمان بالحساب والجزاء", "p": 70, "a": "r6u3_3-1"}, {"id": "3-2", "t": "سورة القلم، حفظ وتلاوة وتفسير", "p": 74, "a": "r6u3_3-2"}, {"id": "3-3", "t": "آداب الحج", "p": 80, "a": "r6u3_3-3"}, {"id": "3-4", "t": "غزوة تبوك", "p": 83, "a": "r6u3_3-4"}, {"id": "3-5", "t": "الإمام مالك بن أنس", "p": 86, "a": "r6u3_3-5"}, {"id": "3-6", "t": "التقوى", "p": 89, "a": "r6u3_3-6"}], "open": "r6u3_opener", "wrap": "r6u3_wrap"}], "quiz": {"1-1": [{"q": "الإيمان باليوم الآخر هو:", "options": ["التصديق الجازم بيوم القيامة", "الخوف من الموت فقط", "معرفة تاريخه"], "answer": "التصديق الجازم بيوم القيامة", "hint": ""}, {"q": "أول ما يحاسب عليه العبد:", "options": ["الصلاة", "الصيام", "الزكاة"], "answer": "الصلاة", "hint": ""}, {"q": "من أسماء يوم القيامة:", "options": ["الحاقة", "الفجر", "الضحى"], "answer": "الحاقة", "hint": ""}, {"q": "من رجحت حسناته:", "options": ["يدخل الجنة", "يستحق العقاب", "لا يحاسب"], "answer": "يدخل الجنة", "hint": ""}, {"q": "من ثمرات الإيمان باليوم الآخر:", "options": ["الابتعاد عن المعاصي", "الكسل", "اليأس"], "answer": "الابتعاد عن المعاصي", "hint": ""}], "1-2": [{"q": "سورة المعارج:", "options": ["مكية", "مدنية", "نزلت في تبوك"], "answer": "مكية", "hint": ""}, {"q": "عدد آيات سورة المعارج:", "options": ["44", "31", "30"], "answer": "44", "hint": ""}, {"q": "المعارج هي:", "options": ["الدرجات التي تصعد فيها الملائكة", "الجبال", "الأنهار"], "answer": "الدرجات التي تصعد فيها الملائكة", "hint": ""}, {"q": "المهل هو:", "options": ["المعدن المذاب", "الصوف", "الماء"], "answer": "المعدن المذاب", "hint": ""}, {"q": "المؤمنون في السورة يتميزون بـ:", "options": ["الصدق والأمانة", "البخل", "الجزع"], "answer": "الصدق والأمانة", "hint": ""}], "1-3": [{"q": "الاستعاذة هي:", "options": ["أعوذ بالله من الشيطان الرجيم", "بسم الله الرحمن الرحيم", "الحمد لله"], "answer": "أعوذ بالله من الشيطان الرجيم", "hint": ""}, {"q": "لا نقرأ البسملة في أول سورة:", "options": ["التوبة", "الفاتحة", "البقرة"], "answer": "التوبة", "hint": ""}, {"q": "عدد الصور الجائزة للاستعاذة مع البسملة:", "options": ["أربع", "اتنين", "ست"], "answer": "أربع", "hint": ""}, {"q": "نستعيذ قبل القراءة لـ:", "options": ["نحتمي بالله من الشيطان", "نتذكر", "نبدأ بالسورة"], "answer": "نحتمي بالله من الشيطان", "hint": ""}, {"q": "في أول السورة بعد الاستعاذة نقرأ:", "options": ["البسملة", "الصلاة على النبي", "التسبيح"], "answer": "البسملة", "hint": ""}], "1-4": [{"q": "الحج يجب في العمر:", "options": ["مرة واحدة", "كل سنة", "ثلاث مرات"], "answer": "مرة واحدة", "hint": ""}, {"q": "الحج واجب على:", "options": ["المسلم القادر", "كل إنسان", "الأطفال فقط"], "answer": "المسلم القادر", "hint": ""}, {"q": "من مناسك الحج:", "options": ["الطواف والوقوف بعرفة", "الصيام فقط", "الزكاة"], "answer": "الطواف والوقوف بعرفة", "hint": ""}, {"q": "الرفث معناه:", "options": ["الكلام البذيء", "الدعاء", "الصبر"], "answer": "الكلام البذيء", "hint": ""}, {"q": "الحج يجسد:", "options": ["وحدة المسلمين", "الاختلاف", "الكسل"], "answer": "وحدة المسلمين", "hint": ""}], "1-5": [{"q": "وقعت غزوة حنين في السنة:", "options": ["التامنة للهجرة", "السابعة", "السادسة"], "answer": "التامنة للهجرة", "hint": ""}, {"q": "زعيم هوازن:", "options": ["مالك بن عوف", "أبو سفيان", "خالد"], "answer": "مالك بن عوف", "hint": ""}, {"q": "في الغزوة ثبت:", "options": ["النبي صلى الله عليه وسلم", "جميع الجيش", "أحد التابعين"], "answer": "النبي صلى الله عليه وسلم", "hint": ""}, {"q": "من الدروس المستفادة:", "options": ["عدم الاغترار بالكثرة", "الاعتماد على العدد", "ترك التوكل"], "answer": "عدم الاغترار بالكثرة", "hint": ""}, {"q": "بعد المعركة النبي:", "options": ["أطلق الأسرى", "قتلهم", "تركهم"], "answer": "أطلق الأسرى", "hint": ""}], "1-6": [{"q": "أبو هريرة من قبيلة:", "options": ["دوس", "قريش", "ثقيف"], "answer": "دوس", "hint": ""}, {"q": "النبي دعا لأبي هريرة بأن:", "options": ["يبارك الله في حفظه", "يكون غنياً", "يكون قائداً"], "answer": "يبارك الله في حفظه", "hint": ""}, {"q": "كان أبو هريرة من أهل:", "options": ["الصفة", "التجارة", "الحرب"], "answer": "الصفة", "hint": ""}, {"q": "عدد الأحاديث التي رواها تقريباً:", "options": ["5374", "100", "1000"], "answer": "5374", "hint": ""}, {"q": "عينه عمر والياً على:", "options": ["البحرين", "مصر", "الشام"], "answer": "البحرين", "hint": ""}], "1-7": [{"q": "قال النبي: في كل كبد رطبة:", "options": ["أجر", "ذنب", "عقوبة"], "answer": "أجر", "hint": ""}, {"q": "الرجل الذي سقى الكلب:", "options": ["غفر الله له", "عوقب", "لم يتغير شيء"], "answer": "غفر الله له", "hint": ""}, {"q": "المرأة التي حبست الهرة:", "options": ["دخلت النار", "نالت الأجر", "غفر لها"], "answer": "دخلت النار", "hint": ""}, {"q": "الرفق بالحيوان:", "options": ["واجب شرعي", "اختياري فقط", "ممنوع"], "answer": "واجب شرعي", "hint": ""}, {"q": "من مظاهر الرفق بالحيوان:", "options": ["إطعامه وسقيه", "ضربه", "حبسه"], "answer": "إطعامه وسقيه", "hint": ""}], "2-1": [{"q": "البعث معناه:", "options": ["إحياء الناس بعد موتهم", "موتهم", "نومهم"], "answer": "إحياء الناس بعد موتهم", "hint": ""}, {"q": "الإيمان بالبعث من:", "options": ["أركان الإيمان", "أركان الإسلام", "النوافل"], "answer": "أركان الإيمان", "hint": ""}, {"q": "من آثار الإيمان بالبعث:", "options": ["الالتزام بالطاعات", "الكسل", "الظلم"], "answer": "الالتزام بالطاعات", "hint": ""}, {"q": "يوم القيامة لا يظلم:", "options": ["أحد", "الكفار فقط", "المؤمنون فقط"], "answer": "أحد", "hint": ""}, {"q": "الإيمان بالبعث يعطي المسلم:", "options": ["السكينة والطمأنينة", "الخوف فقط", "الغفلة"], "answer": "السكينة والطمأنينة", "hint": ""}], "2-2": [{"q": "عدد آيات سورة الحاقة:", "options": ["52", "44", "30"], "answer": "52", "hint": ""}, {"q": "سورة الحاقة:", "options": ["مكية", "مدنية", "نزلت في بدر"], "answer": "مكية", "hint": ""}, {"q": "الحاقة من أسماء:", "options": ["يوم القيامة", "الجنة", "الشمس"], "answer": "يوم القيامة", "hint": ""}, {"q": "من الأمم التي أهلكها الله:", "options": ["عاد وثمود", "قريش", "الروم"], "answer": "عاد وثمود", "hint": ""}, {"q": "القرآن الكريم هو:", "options": ["تنزيل من رب العالمين", "قول شاعر", "قول كاهن"], "answer": "تنزيل من رب العالمين", "hint": ""}], "2-3": [{"q": "الإدغام الشفوي يكون عند:", "options": ["ميم بعد الميم الساكنة", "باء بعدها", "أي حرف آخر"], "answer": "ميم بعد الميم الساكنة", "hint": ""}, {"q": "الإخفاء الشفوي يكون عند حرف:", "options": ["الباء", "الميم", "السين"], "answer": "الباء", "hint": ""}, {"q": "الإظهار الشفوي يكون عند باقي الحروف غير:", "options": ["الميم والباء", "الباء فقط", "السين والصاد"], "answer": "الميم والباء", "hint": ""}, {"q": "عدد أحكام الميم الساكنة:", "options": ["ثلاثة", "اثنان", "أربعة"], "answer": "ثلاثة", "hint": ""}, {"q": "في الإدغام الشفوي تصبح الميمان:", "options": ["ميماً مشددة مع غنة", "ميمين منفصلتين", "باء"], "answer": "ميماً مشددة مع غنة", "hint": ""}], "2-4": [{"q": "عدد أركان الحج:", "options": ["أربعة", "ثلاثة", "خمسة"], "answer": "أربعة", "hint": ""}, {"q": "الركن الأعظم في الحج:", "options": ["الوقوف بعرفة", "السعي", "الإحرام"], "answer": "الوقوف بعرفة", "hint": ""}, {"q": "الإحرام هو:", "options": ["نية الدخول في الحج مع التلبية", "لبس الملابس فقط", "الطواف"], "answer": "نية الدخول في الحج مع التلبية", "hint": ""}, {"q": "عدد أشواط السعي:", "options": ["سبعة", "أربعة", "عشرة"], "answer": "سبعة", "hint": ""}, {"q": "السعي يقتدي فيه الحاج بـ:", "options": ["السيدة هاجر", "السيدة خديجة", "السيدة عائشة"], "answer": "السيدة هاجر", "hint": ""}], "2-5": [{"q": "حصار الطائف كان بعد غزوة:", "options": ["حنين", "بدر", "أحد"], "answer": "حنين", "hint": ""}, {"q": "جعل النبي على مقدمة الجيش:", "options": ["خالد بن الوليد", "أبو بكر", "عمر"], "answer": "خالد بن الوليد", "hint": ""}, {"q": "دعا النبي لثقيف بـ:", "options": ["الهداية", "الهلاك", "العذاب"], "answer": "الهداية", "hint": ""}, {"q": "قرر النبي الانسحاب بعد:", "options": ["استشارة أصحابه", "هزيمة كبيرة", "أمر من الكفار"], "answer": "استشارة أصحابه", "hint": ""}, {"q": "بعد فترة ثقيف:", "options": ["أسلمت", "حاربت المسلمين", "هربت"], "answer": "أسلمت", "hint": ""}], "2-6": [{"q": "ولد أبو حنيفة في مدينة:", "options": ["الكوفة", "المدينة", "مكة"], "answer": "الكوفة", "hint": ""}, {"q": "أستاذ أبي حنيفة:", "options": ["حماد بن أبي سليمان", "مالك", "الشافعي"], "answer": "حماد بن أبي سليمان", "hint": ""}, {"q": "نشأ أبو حنيفة في بيت:", "options": ["تاجر", "فلاح", "عالم فقط"], "answer": "تاجر", "hint": ""}, {"q": "من أساليبه في التعليم:", "options": ["المناقشة والحوار", "الحفظ فقط", "العزلة"], "answer": "المناقشة والحوار", "hint": ""}, {"q": "المذهب الذي ينسب إليه:", "options": ["الحنفي", "المالكي", "الشافعي"], "answer": "الحنفي", "hint": ""}], "2-7": [{"q": "العلم هو مفتاح:", "options": ["المجد", "الكسل", "الغفلة"], "answer": "المجد", "hint": ""}, {"q": "النبي الذي سعى لتعلم العلم من الخضر:", "options": ["موسى", "نوح", "يونس"], "answer": "موسى", "hint": ""}, {"q": "الله أمر نبيه أن يطلب الزيادة في:", "options": ["العلم", "المال", "الجاه"], "answer": "العلم", "hint": ""}, {"q": "لقمان الحكيم اشتهر بـ:", "options": ["الحكمة", "القوة", "الغنى"], "answer": "الحكمة", "hint": ""}, {"q": "الاجتهاد في العلم يحتاج:", "options": ["المثابرة", "الكسل", "اليأس"], "answer": "المثابرة", "hint": ""}], "3-1": [{"q": "من أخذ كتابه بيمينه:", "options": ["يحاسب حساباً يسيراً", "يعذب", "يضيع"], "answer": "يحاسب حساباً يسيراً", "hint": ""}, {"q": "الأعمال يوم القيامة توزن في:", "options": ["ميزان دقيق", "كتاب فقط", "لا توزن"], "answer": "ميزان دقيق", "hint": ""}, {"q": "الجزاء هو:", "options": ["الثواب أو العقاب", "الحساب فقط", "الأسئلة"], "answer": "الثواب أو العقاب", "hint": ""}, {"q": "الإيمان بالحساب يدفع إلى:", "options": ["العمل الصالح", "الكسل", "الغفلة"], "answer": "العمل الصالح", "hint": ""}, {"q": "يسأل الإنسان عن عمره:", "options": ["فيما أفناه", "كم عاش", "أين عاش"], "answer": "فيما أفناه", "hint": ""}], "3-2": [{"q": "عدد آيات سورة القلم:", "options": ["52", "44", "30"], "answer": "52", "hint": ""}, {"q": "بدأت السورة بالقسم بـ:", "options": ["القلم", "الشمس", "الليل"], "answer": "القلم", "hint": ""}, {"q": "أصحاب الجنة:", "options": ["بخلوا بحق الفقراء", "شكروا الله", "أنفقوا"], "answer": "بخلوا بحق الفقراء", "hint": ""}, {"q": "من الدروس المستفادة:", "options": ["البخل يضيع النعم", "الكبر محمود", "الكذب جائز"], "answer": "البخل يضيع النعم", "hint": ""}, {"q": "وصف الله نبيه بأنه على:", "options": ["خلق عظيم", "مال كثير", "جاه"], "answer": "خلق عظيم", "hint": ""}], "3-3": [{"q": "من آداب الحج:", "options": ["التواضع", "الجدال", "الغضب"], "answer": "التواضع", "hint": ""}, {"q": "يتجنب الحاج:", "options": ["الجدال والخصام", "الدعاء", "الذكر"], "answer": "الجدال والخصام", "hint": ""}, {"q": "نية الحج تكون:", "options": ["لله وحده", "للشهرة", "للتجارة"], "answer": "لله وحده", "hint": ""}, {"q": "الالتزام بآداب الحج يحقق:", "options": ["السكينة والطمأنينة", "الإزعاج", "التعب"], "answer": "السكينة والطمأنينة", "hint": ""}, {"q": "من الآداب:", "options": ["مساعدة كبار السن", "تجاهل الناس", "الزحام"], "answer": "مساعدة كبار السن", "hint": ""}], "3-4": [{"q": "وقعت غزوة تبوك في السنة:", "options": ["التاسعة للهجرة", "السابعة", "الثامنة"], "answer": "التاسعة للهجرة", "hint": ""}, {"q": "سميت غزوة العسرة بسبب:", "options": ["صعوبة الظروف", "كثرة الغنائم", "قلة الجنود"], "answer": "صعوبة الظروف", "hint": ""}, {"q": "جاء بماله كله:", "options": ["أبو بكر الصديق", "عثمان", "علي"], "answer": "أبو بكر الصديق", "hint": ""}, {"q": "المنافقون:", "options": ["تخلفوا بأعذار كاذبة", "جاهدوا", "تبرعوا"], "answer": "تخلفوا بأعذار كاذبة", "hint": ""}, {"q": "آخر غزوة قادها النبي بنفسه:", "options": ["تبوك", "حنين", "بدر"], "answer": "تبوك", "hint": ""}], "3-5": [{"q": "ولد الإمام مالك في:", "options": ["المدينة المنورة", "الكوفة", "مكة"], "answer": "المدينة المنورة", "hint": ""}, {"q": "من مؤلفاته:", "options": ["الموطأ", "الأم", "المسند"], "answer": "الموطأ", "hint": ""}, {"q": "المذهب الذي ينسب إليه:", "options": ["المالكي", "الحنفي", "الحنبلي"], "answer": "المالكي", "hint": ""}, {"q": "كان يقول عندما لا يعرف:", "options": ["لا أدري", "أنا أعلم", "أفتي"], "answer": "لا أدري", "hint": ""}, {"q": "من تلاميذه:", "options": ["الإمام الشافعي", "أبو حنيفة", "الخضر"], "answer": "الإمام الشافعي", "hint": ""}], "3-6": [{"q": "التقوى هي:", "options": ["فعل الأوامر واجتناب النواهي", "الخوف فقط", "كثرة المال"], "answer": "فعل الأوامر واجتناب النواهي", "hint": ""}, {"q": "أكرم الناس عند الله:", "options": ["أتقاهم", "أغناهم", "أقواهم"], "answer": "أتقاهم", "hint": ""}, {"q": "من ثمرات التقوى:", "options": ["البركة في الرزق", "الفقر", "الخوف"], "answer": "البركة في الرزق", "hint": ""}, {"q": "من علامات التقوى:", "options": ["الصدق والأمانة", "الكذب", "الغش"], "answer": "الصدق والأمانة", "hint": ""}, {"q": "التقوى مطلوبة:", "options": ["في كل وقت", "في رمضان فقط", "في المسجد فقط"], "answer": "في كل وقت", "hint": ""}]}, "introLabel": "▶ اسمع إيلاف: افتتاحية الدين"};
+var au=document.getElementById('au'),cur=null;
+function $(i){return document.getElementById(i)}
+function play(btn,file,idle){
+  if(cur===btn&&au.src&&au.src.indexOf('audio/'+file+'.mp3')>-1){
+    if(!au.paused&&!au.ended){au.pause();btn.className=btn.className.replace(' playing','');btn.firstChild.nodeValue=idle;return}
+    if(au.ended)au.currentTime=0;au.play();pl.style.display='block';btn.parentNode.insertBefore(pl,btn.nextSibling);setPP();
+    if(btn.className.indexOf(' playing')<0)btn.className+=' playing';btn.firstChild.nodeValue='⏸ وقّف';return}
+  if(cur){cur.className=cur.className.replace(' playing','');if(cur.getAttribute('data-idle'))cur.firstChild.nodeValue=cur.getAttribute('data-idle')}
+  cur=btn;btn.setAttribute('data-idle',idle);au.src='audio/'+file+'.mp3';au.play();pl.style.display='block';btn.parentNode.insertBefore(pl,btn.nextSibling);setPP();
+  btn.className+=' playing';btn.firstChild.nodeValue='⏸ وقّف';
+  au.onended=function(){btn.className=btn.className.replace(' playing','');btn.firstChild.nodeValue=idle};
+}
+var pl=document.getElementById('pl'),sk=document.getElementById('sk'),drag=false;
+function fmt(s){if(!s||s!==s||s===Infinity)return '0:00';s=Math.floor(s);var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r}
+function setPP(){document.getElementById('pp').firstChild.nodeValue=au.paused?'\u25b6':'\u23f8'}
+au.ontimeupdate=function(){document.getElementById('t1').firstChild.nodeValue=fmt(au.currentTime);document.getElementById('t2').firstChild.nodeValue=fmt(au.duration);if(!drag&&au.duration)sk.value=Math.round(au.currentTime/au.duration*1000)};
+au.onloadedmetadata=au.ontimeupdate;
+sk.onmousedown=sk.ontouchstart=function(){drag=true};
+sk.onmouseup=sk.ontouchend=function(){drag=false};
+sk.oninput=function(){if(au.duration){au.currentTime=sk.value/1000*au.duration;au.ontimeupdate()}};
+document.getElementById('pp').onclick=function(){if(au.paused){if(au.ended)au.currentTime=0;au.play()}else au.pause()};
+document.getElementById('bk').onclick=function(){au.currentTime=Math.max(0,au.currentTime-10)};
+document.getElementById('fw').onclick=function(){if(au.duration)au.currentTime=Math.min(au.duration,au.currentTime+10)};
+au.onpause=function(){setPP();if(cur&&!au.ended&&cur.getAttribute('data-idle')){cur.className=cur.className.replace(' playing','');cur.firstChild.nodeValue=cur.getAttribute('data-idle')}};
+au.onplay=function(){setPP();if(cur&&cur.className.indexOf(' playing')<0){cur.className+=' playing';cur.firstChild.nodeValue='⏸ وقّف'}};
+function stopAudio(){au.pause();pl.style.display='none';if(cur){cur.className=cur.className.replace(' playing','');if(cur.getAttribute('data-idle'))cur.firstChild.nodeValue=cur.getAttribute('data-idle')}cur=null}
+$('introBtn').onclick=function(){play(this,DATA.intro||'00_intro',DATA.introLabel||'▶ اسمع إيلاف: أهلاً بيك في المدرسة')};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.appendChild(document.createTextNode(x));return e}
+var AR='٠١٢٣٤٥٦٧٨٩';function ad(n){return String(n).replace(/[0-9]/g,function(d){return AR.charAt(d)})}
+(function build(){
+  var box=$('chapters');
+  DATA.chapters.forEach(function(c,i){
+    var card=el('div','card'+(i===0?' open':''));
+    var h=el('button','ch',(DATA.unit||'الفصل')+' '+ad(c.n)+': '+c.t);h.appendChild(el('small','','صفحة '+ad(c.p)+(c.lessons.length?' - '+ad(c.lessons.length)+' دروس':' - قريباً')));
+    h.onclick=function(){card.className=card.className.indexOf(' open')>-1?'card':'card open'};
+    card.appendChild(h);var ls=el('div','lessons');
+    if(c.open){var ob=el('button','mini','▶ مقدمة الفصل');ob.onclick=function(){play(ob,c.open,'▶ مقدمة الفصل')};ls.appendChild(ob)}
+    c.lessons.forEach(function(l){var b=el('button','les',l.id+'  '+l.t);b.appendChild(el('small','','افتح كتابك على صفحة '+ad(l.p)));b.onclick=function(){openLesson(l)};ls.appendChild(b)});
+    if(!c.lessons.length){ls.appendChild(el('div','les soon','الدروس جاية قريب'))}
+    if(c.wrap){var wb=el('button','mini','▶ ملخص الفصل');wb.onclick=function(){play(wb,c.wrap,'▶ ملخص الفصل')};ls.appendChild(wb)}
+    card.appendChild(ls);box.appendChild(card);
+  });
+})();
+function openLesson(l){
+  stopAudio();$('home').className='view';$('lesson').className='view on';window.scrollTo(0,0);
+  $('lt').firstChild&&($('lt').innerHTML='');$('lt').appendChild(document.createTextNode('الدرس '+l.id+': '+l.t));
+  $('lp').innerHTML='';$('lp').appendChild(document.createTextNode('على صفحة '+ad(l.p)+' في الكتاب'));
+  var lb=$('lessonBtn');lb.className='bigplay';lb.firstChild.nodeValue='▶ اسمع الشرح';lb.onclick=function(){play(lb,l.a,'▶ اسمع الشرح')};
+  var qs=DATA.quiz[l.id]||[],qb=$('quiz'),score=$('score'),right=0,done=0;qb.innerHTML='';score.style.display='none';
+  qs.forEach(function(q,qi){
+    var d=el('div','q');d.appendChild(el('h3','',ad(qi+1)+') '+q.q));var fb=el('div','fb','');var answered=false;
+    var opts=q.options.slice(),rot=qi%3;while(rot--){opts.push(opts.shift())}
+    opts.forEach(function(o){var b=el('button','opt',o);b.onclick=function(){
+      if(answered)return;
+      if(o===q.answer){answered=true;b.className='opt good';fb.appendChild(document.createTextNode('برافو! إجابة صح 🎉'));right++;done++;fin()}
+      else{b.className='opt bad';fb.innerHTML='';fb.appendChild(document.createTextNode('قربت! جرّب تاني'+(q.hint?' (تلميح: '+q.hint+')':'')))}
+    };d.appendChild(b)});
+    d.appendChild(fb);qb.appendChild(d);
+  });
+  function fin(){if(done===qs.length){score.style.display='block';score.innerHTML='';score.appendChild(document.createTextNode('خلّصت الأسئلة! 🌟'))}}
+}
+(function(){var h=location.hash.replace('#','');DATA.chapters.forEach(function(c){c.lessons.forEach(function(l){if(l.id===h)openLesson(l)})})})();
+$('backBtn').onclick=function(){stopAudio();$('lesson').className='view';$('home').className='view on'};
+</script>
+</body>
+</html>
