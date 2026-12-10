@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>مشروع مدينة الخلية - إيلاف كيدز</title>
+<meta name="theme-color" content="#604dc9">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:#f5f1ff;color:#3a2a2a}
+.top{background:#604dc9;color:#fff;padding:12px 16px;text-align:center}
+.top h1{margin:0;font-size:20px;font-weight:800}
+.top p{margin:2px 0 0;font-size:14px;opacity:.95}
+.stage-wrap{max-width:760px;margin:12px auto 0;padding:0 12px 24px}
+.stage{position:relative;background:linear-gradient(180deg,#fff,#ebe6ff);border-radius:22px;box-shadow:0 4px 16px rgba(0,0,0,.10);overflow:hidden;min-height:380px;display:flex;align-items:center;justify-content:center}
+.scene{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
+.scene.on{display:flex}
+.scene h2{font-size:30px;margin:6px 0;color:#4c3ba8}
+.scene .big{font-size:64px;margin:8px}
+.scene .eq{font-size:56px;font-weight:800;letter-spacing:2px;margin:10px 0;direction:ltr}
+.scene .note{font-size:18px;color:#8a6d6d;font-weight:600}
+.scene .row{display:flex;gap:10px;align-items:center;justify-content:center;margin:12px 0;direction:ltr;flex-wrap:wrap}
+.scene .tok{width:46px;height:46px;border-radius:12px;box-shadow:0 3px 0 rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff}
+.scene .count span{width:34px;height:34px;border-radius:50%;background:#ffd95a;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin:0 4px}
+.bigplay{position:absolute;inset:0;background:rgba(255,255,255,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5;border:0;font-family:inherit;cursor:pointer;width:100%}
+.bigplay .btn{background:#2bb673;color:#fff;border-radius:20px;font-size:24px;font-weight:800;padding:16px 42px;box-shadow:0 4px 0 #1e8a57}
+.bigplay p{color:#8a6d6d;font-weight:700}
+.qov{position:absolute;inset:0;background:rgba(58,42,42,.55);display:none;align-items:center;justify-content:center;z-index:6;padding:16px}
+.qov.on{display:flex}
+.qcard{background:#fff;border-radius:22px;padding:18px;width:100%;max-width:420px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.qcard h3{margin:0 0 4px;font-size:22px;color:#4c3ba8}
+.qcard .qq{font-size:36px;font-weight:800;margin:6px 0 12px;white-space:pre-line;line-height:1.5}
+.optrow{display:flex;gap:10px;justify-content:center}
+.opt{flex:1;border:3px solid #dad1fc;background:#fff;border-radius:16px;font-family:inherit;font-size:34px;font-weight:800;padding:14px 0;cursor:pointer;color:#3a2a2a}
+.optrow.words .opt{font-size:19px;padding:16px 4px}
+.opt.bad{background:#ffd9d9;border-color:#e03131;animation:shake .4s}
+.opt.good{background:#d3f5e3;border-color:#2bb673}
+@keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.fb{min-height:26px;font-weight:700;margin-top:10px;font-size:17px}
+.ctrl{display:flex;align-items:center;gap:10px;margin:12px 12px 0}
+.pp{border:0;border-radius:50%;width:46px;height:46px;background:#604dc9;color:#fff;font-size:20px;cursor:pointer;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.seek{flex:1;height:16px;background:#ddd4fb;border-radius:99px;cursor:pointer;position:relative;touch-action:none}
+.seek i{position:absolute;top:0;bottom:0;right:0;background:#604dc9;border-radius:99px;width:0}
+.tm{font-size:13px;font-weight:700;color:#8a6d6d;flex:none;direction:ltr}
+.again{display:none;margin:14px auto 0;border:0;border-radius:16px;background:#2bb673;color:#fff;font-family:inherit;font-size:20px;font-weight:800;padding:12px 30px;cursor:pointer}
+.again.on{display:block}
+.skip{display:block;margin:10px auto 0;border:0;background:none;color:#8a6d6d;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:underline}
+.back{display:block;width:max-content;margin:18px auto 0;color:#4c3ba8;font-weight:700}.qcard .qq{font-size:clamp(21px,5.5vw,29px)}.optrow.words{flex-direction:column;gap:6px}.optrow.words .opt{font-size:17px;padding:7px 8px}.stage:has(.qov.on){min-height:455px}.qcard{max-height:100%;overflow:auto}.note{max-width:31ch}</style>
+</head>
+<body>
+<div class="top"><h1>درس تفاعلي: مشروع مدينة الخلية</h1><p>سادسة ابتدائي · علوم · الخلية كنظام</p></div>
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <div class="scene" id="sc-title"><h2>مشروع مدينة الخلية</h2><div class="big">🏙️</div><p class="note">اسمع الشرح وجاوب ٣ أسئلة.</p></div>
+    <div class="scene" id="sc-1"><h2>النواة</h2><p class="note">النواة بتنظم أنشطة الخلية، زي ما مجلس الإدارة بينظم شغل المدينة.</p></div>
+    <div class="scene" id="sc-2"><h2>غشاء الخلية</h2><p class="note">غشاء الخلية بيتحكم في دخول المواد وخروجها، زي الحراس على بوابات المدينة.</p></div>
+    <div class="scene" id="sc-3"><h2>الميتوكوندريا</h2><p class="note">الميتوكوندريا بتوفر للخلية طاقة تقدر تستخدمها.</p></div>
+    <div class="scene" id="sc-done"><h2>برافو! خلصت الدرس</h2><div class="big">🏆</div><button class="again on" id="replay">شغّل الدرس من الأول</button></div>
+    <button class="bigplay" id="start"><span class="btn">▶ ابدأ الدرس</span><p>الصوت هيشتغل، والدرس هيسألك ٣ أسئلة في النص</p></button>
+    <div class="qov" id="qov">
+      <div class="qcard">
+        <h3>سؤال!</h3>
+        <div class="qq" id="qtext"></div>
+        <div class="optrow" id="opts"></div>
+        <div class="fb" id="qfb"></div>
+        <button class="skip" id="skip">كمل من غير ما تجاوب</button>
+      </div>
+    </div>
+  </div>
+  <div class="ctrl">
+    <button class="pp" id="pp" aria-label="شغل أو وقف">▶</button>
+    <div class="seek" id="seek"><i id="prog"></i></div>
+    <span class="tm" id="tm">0:00</span>
+  </div>
+<a class="back" href="../../g6-science/">الرجوع لدروس العلوم</a>
+</div>
+<audio id="les" src="audio/lesson.mp3" preload="metadata"></audio>
+<audio id="fx" preload="metadata"></audio>
+<script>
+var scenes=[[0, "sc-title"], [48, "sc-1"], [81, "sc-2"], [110, "sc-3"]];
+var qs=[{"t": 47, "q": "لو الخلية مدينة، إيه الجزء اللي يشبه مجلس الإدارة؟", "opts": ["النواة", "الفجوة العصارية", "جدار الخلية"], "ok": "النواة", "n": 1}, {"t": 80, "q": "إيه الجزء اللي يشبه حراس بوابات المدينة؟", "opts": ["السيتوبلازم", "غشاء الخلية", "الميتوكوندريا"], "ok": "غشاء الخلية", "n": 2}, {"t": 109, "q": "إيه العضية اللي دورها يشبه محطة الطاقة في المدينة؟", "opts": ["جهاز جولجي", "الفجوة العصارية", "الميتوكوندريا"], "ok": "الميتوكوندريا", "n": 3}];
+var les=document.getElementById('les'), fx=document.getElementById('fx');
+var qi=0, busy=false, resumeT=null, finishing=false;
+function closeQuestion(){clearTimeout(resumeT);resumeT=null;fx.pause();fx.onended=null;document.getElementById("qov").classList.remove("on");busy=false;finishing=false;les.play().catch(function(){});}
+function showScene(t){var id=scenes[0][1];for(var i=0;i<scenes.length;i++){if(t>=scenes[i][0])id=scenes[i][1];}
+ document.querySelectorAll('.scene').forEach(function(s){s.classList.remove('on')});document.getElementById(id).classList.add('on');}
+function playFx(src,cb){fx.src=src;fx.onended=cb||null;var p=fx.play();if(p&&p.catch)p.catch(function(){});}
+function ask(q){busy=true;les.pause();showScene(q.t-0.1);
+ document.getElementById('qtext').textContent=q.q;
+ document.getElementById('qfb').textContent='';
+ var row=document.getElementById('opts');row.innerHTML='';
+ var words=q.opts.some(function(o){return o.length>3;});
+ row.className=words?'optrow words':'optrow';
+ q.opts.forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o;
+  b.onclick=function(){
+   if(finishing)return;row.querySelectorAll(".bad").forEach(function(x){x.classList.remove("bad");});
+   if(o===q.ok){finishing=true;b.classList.add('good');document.getElementById('qfb').textContent='إجابة صحيحة!';
+    if(resumeT)clearTimeout(resumeT);
+    var done=closeQuestion;
+    playFx('audio/iq_'+q.n+'_ok.mp3',done);
+    resumeT=setTimeout(done,16000);}
+   else{b.classList.add('bad');document.getElementById('qfb').textContent='حاول تاني...';
+    playFx('audio/iq_'+q.n+'_no.mp3');}};
+  row.appendChild(b);});
+ document.getElementById('qov').classList.add('on');
+ playFx('audio/iq_'+q.n+'_q.mp3');}
+document.getElementById('skip').onclick=closeQuestion;
+function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+les.addEventListener('timeupdate',function(){var t=les.currentTime;
+ document.getElementById('prog').style.width=(t/les.duration*100)+'%';
+ document.getElementById('tm').textContent=fmt(t)+' / '+fmt(les.duration);
+ if(!busy&&qi<qs.length&&t>=qs[qi].t){ask(qs[qi]);qi++;return;}
+ if(!busy)showScene(t);});
+les.addEventListener('play',function(){document.getElementById('pp').textContent='⏸';});
+les.addEventListener('pause',function(){document.getElementById('pp').textContent='▶';});
+document.getElementById('pp').onclick=function(){if(busy)return;if(les.paused){document.getElementById('start').style.display='none';les.play();}else les.pause();};
+var seek=document.getElementById('seek');
+function setSeek(e){if(busy)return;var r=seek.getBoundingClientRect();var f=(r.right-e.clientX)/r.width;f=Math.max(0,Math.min(1,f));if(les.duration){les.currentTime=f*les.duration;qi=qs.filter(function(q){return q.t<les.currentTime;}).length;showScene(les.currentTime);}}
+seek.addEventListener('pointerdown',function(e){setSeek(e);
+ var mv=function(ev){if(ev.buttons)setSeek(ev);};
+ document.addEventListener('pointermove',mv);
+ document.addEventListener('pointerup',function(){document.removeEventListener('pointermove',mv);},{once:true});});
+les.addEventListener('ended',function(){document.querySelectorAll('.scene').forEach(function(s){s.classList.remove('on')});document.getElementById('sc-done').classList.add('on');});
+document.getElementById('start').onclick=function(){this.style.display='none';les.play();};
+document.getElementById('replay').onclick=function(){qi=0;busy=false;les.currentTime=0;les.play();};
+showScene(0);
+</script>
+</body>
+</html>
